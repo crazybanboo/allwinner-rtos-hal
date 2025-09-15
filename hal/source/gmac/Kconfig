@@ -1,0 +1,17 @@
+menu "GMAC Devices"
+
+config DRIVERS_GMAC
+    bool "enable sunxi ethernet driver"
+    default n
+
+if DRIVERS_GMAC
+config ETHIF_GMAC
+    bool "enable sunxi gmac driver"
+    default n
+
+config ETHIF_DWMAC
+    bool "enable sunxi dwmac driver"
+    default n
+endif
+
+endmenu

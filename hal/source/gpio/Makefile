@@ -1,0 +1,30 @@
+ifeq ($(CONFIG_COMPONENTS_PM), y)
+ifeq ($(CONFIG_ARCH_DSP), y)
+CFLAGS += -Icomponents/common/aw/pm/include/
+else
+ccflags-y += -Icomponents/common/aw/pm/include/
+endif
+endif
+
+ifeq ($(CONFIG_AMP_SHARE_IRQ), y)
+ifeq ($(CONFIG_ARCH_DSP), y)
+CFLAGS += -Icomponents/common/thirdparty/openamp/include/
+else
+ccflags-y += -Icomponents/common/thirdparty/openamp/include/
+endif
+endif
+
+obj-y += hal_gpio.o
+obj-$(CONFIG_ARCH_SUN8IW18) += sun8iw18/
+obj-$(CONFIG_ARCH_SUN8IW19) += sun8iw19/
+obj-$(CONFIG_ARCH_SUN8IW20) += sun8iw20/
+obj-$(CONFIG_ARCH_SUN20IW1) += sun8iw20/
+obj-$(CONFIG_ARCH_SUN20IW3) += sun8iw21/
+obj-$(CONFIG_ARCH_SUN50IW11) += sun50iw11/
+obj-$(CONFIG_ARCH_SUN20IW2) += sun20iw2/
+obj-$(CONFIG_ARCH_SUN55IW3) += sun55iw3/
+obj-$(CONFIG_ARCH_SUN55IW6) += sun55iw6/
+obj-$(CONFIG_ARCH_SUN60IW1) += sun60iw1/
+obj-$(CONFIG_ARCH_SUN300IW1) += sun300iw1/
+
+obj-$(CONFIG_DRIVERS_GPIO_EX_AW9523) += aw9523.o
